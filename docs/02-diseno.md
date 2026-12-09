@@ -1,9 +1,5 @@
 # 02 · Diseño de mi proyecto (RA2)
 
-> **Plantilla.** Se entrega con **H2, el 21-ene-2027**. La rellenas en dos semanas: apartados **1 a 4** y el **contexto** del 8 (26-nov a 3-dic), y el resto (3 a 10-dic).
-> Cómo se hace: guía **H2-A** del repositorio del curso. Borra los bloques «Guía» al rellenar.
-> Tu repositorio es público: no escribas claves ni datos personales.
-
 ## 1. Información recopilada (CE 2a)
 
 | Tema | Qué he averiguado | Enlace | Fecha de acceso | Estado (`leído` / `sin leer`) |
@@ -49,17 +45,39 @@
 | Gestión de listas personales (viendo, pendientes, completados, favoritos y listas propias) y registro de episodios vistos, fecha y puntuación (1-10). | Seguimiento de manga, novelas ligeras u otros formatos. |
 | Interfaz web responsive tanto en móvil y escritorio, accesible y con actualización asíncrona del progreso. | Aplicación móvil nativa |
 
+
 ## 5. Recursos (CE 2e)
 
-*Semana del 3-dic. Recursos materiales y personales, con cantidades.*
+| Recurso | Tipo (personal / material) | Cantidad | Para qué parte |
+|---|---|---|---|
+| Desarrollador web full-stack (yo) | personal | 120 horas | Todas las partes (Usuarios, Catálogo, Listas y seguimiento) |
+| Ordenador / portátil de desarrollo | material | 1 unidad | Todas las partes (desarrollo y pruebas) |
+| Entorno local (VS Code, XAMPP, Git) | material | 1 paquete | Todas las partes (código, servidor local y control de versiones) |
+| Alojamiento web con soporte PHP y MySQL | material | 1 año | Todas las partes (despliegue en producción) |
+| Dominio web | material | 1 año | Todas las partes (acceso público a la web) |
+| Servicio externo Jikan API v4 | material | 1 servicio | Catálogo |
+
 
 ## 6. Presupuesto (CE 2f)
 
-*Semana del 3-dic. Presupuesto desglosado y coherente con los recursos.*
+| Concepto | Cantidad | Precio por unidad | Total | Enlace del precio, fecha y estado (`leído` / `sin leer`) |
+|---|---|---|---|---|
+| Desarrollador web full-stack (yo) | 120 horas | 14,00 € | 1.680,00 € | Referencia salarial desarrollador web junior (BOE / Convenio Consultoría) - [Convenio TIC BOE](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-17238) (07-dic-2026, `leído`) |
+| Ordenador / portátil de desarrollo | 1 unidad | 0,00 € | 0,00 € | Ya disponible en propiedad (coste 0 € para el proyecto) (07-dic-2026, `leído`) |
+| Entorno local (VS Code, XAMPP, Git) | 1 paquete | 0,00 € | 0,00 € | Software libre y gratuito - [XAMPP](https://www.apachefriends.org/) / [VS Code](https://code.visualstudio.com/) (07-dic-2026, `leído`) |
+| Alojamiento web compartidocon PHP/MySQL | 1 año | 35,88 € | 35,88 € | Plan básico anual (2,99 €/mes) - [Hostinger](https://www.hostinger.es/alojamiento-web) (07-dic-2026, `leído`) |
+| Dominio web | 1 año | 9,99 € | 9,99 € | Registro anual estándar - [Nominalia](https://www.nominalia.com/dominios/) (07-dic-2026, `leído`) |
+| Servicio externo Jikan API v4 | 1 servicio | 0,00 € | 0,00 € | API pública y gratuita sin clave - [Jikan API](https://jikan.moe/) (07-dic-2026, `leído`) |
+| **Total** | | | **1.725,87 €** | |
 
 ## 7. Financiación (CE 2g)
 
-*Semana del 3-dic. Cuánto dinero hace falta para empezar y de dónde sale.*
+**Dinero necesario para empezar:** 45,87 €
+
+| Origen del dinero | Cantidad | Condiciones |
+|---|---|---|
+| Aportación propia (ahorros personales) | 45,87 € | Pago único anual de alojamiento del servidor y dominio web sin intereses ni obligación de devolución; cubre el dominio y alojamiento inicial. |
+| Capitalización en trabajo propio | 1.680,00 € | Horas de desarrollo aportadas por el creador del proyecto sin aportar de mi propio dinero |
 
 ## 8. Documentación de diseño (CE 2h)
 
@@ -74,12 +92,81 @@ flowchart LR
     E -->|"Ficha y listado de animes (JSON)"| S
 ```
 
-**Cómo leerlo:** [RELLENAR: 1 o 2 frases]
+**Cómo leerlo:** El visitante accede a KarasuSync para explorar el catálogo o crear una cuenta, mientras que el usuario registrado inicia sesión para gestionar sus listas personales y guardar su progreso. Para obtener la información actualizada de los animes sin mantener una base de datos propia de catálogo, la aplicación realiza peticiones a la API externa Jikan y recibe los datos en formato JSON.
 
 ### 8.2 Partes de la aplicación, datos e interfaz
 
-*Semana del 3-dic.*
+#### 8.2.1 Partes de la aplicación
+
+```mermaid
+flowchart LR
+    U["Usuario / Visitante<br/>(Navegador Web)"] -->|"HTML, CSS, JS / Peticiones Fetch"| FE["Frontend Web<br/>(HTML5, CSS3, JavaScript)"]
+    FE -->|"Peticiones HTTP / JSON"| BE["Backend API y Lógica<br/>(PHP 8 + PDO)"]
+    BE -->|"Consultas SQL preparadas"| DB[("Base de Datos<br/>(MySQL)")]
+    FE -->|"Consultas REST de catálogo"| EXT["Jikan API v4<br/>(Servicio Externo)"]
+    EXT -->|"Datos de animes (JSON)"| FE
+```
+
+**Cómo leerlo:** El usuario interactúa desde su navegador con el frontend (HTML, CSS y JavaScript), que consulta directamente la API externa Jikan para mostrar el catálogo de animes sin sobrecargar el servidor propio. Para el registro, inicio de sesión y guardado de listas o progreso, el frontend se comunica de forma asíncrona con el backend en PHP, que valida las sesiones y persiste los datos de forma segura en MySQL mediante PDO.
+
+#### 8.2.2 Datos
+
+```mermaid
+erDiagram
+    USUARIO ||--o{ LISTA : crea
+    LISTA ||--o{ SEGUIMIENTO_ANIME : contiene
+
+    USUARIO {
+        int id PK
+        string nombre_usuario
+        string email
+        string password_hash
+        datetime fecha_registro
+    }
+    LISTA {
+        int id PK
+        int usuario_id FK
+        string nombre
+        string tipo_estado
+    }
+    SEGUIMIENTO_ANIME {
+        int id PK
+        int lista_id FK
+        int mal_id_anime
+        int episodios_vistos
+        int puntuacion
+        date fecha_visionado
+    }
+```
+
+**Cómo leerlo:** Cada usuario registrado puede crear y gestionar múltiples listas personales (tanto las predefinidas como viendo, pendientes, completados o favoritos, como listas personalizadas). Dentro de cada lista se almacenan registros de seguimiento vinculados al identificador del anime en Jikan (mal_id_anime), guardando los episodios vistos, la fecha de visionado y la puntuación del 1 al 10.
+
+#### 8.2.3 Interfaz
+
+| Pantalla | Quién la usa | Qué se ve y qué se puede hacer | Requisitos |
+|---|---|---|---|
+| Inicio / Catálogo (index.php) | Visitante y Usuario registrado | Buscador, filtros y cuadrícula paginada de tarjetas de anime obtenidas de Jikan API; botón para ver ficha o añadir a lista (si hay sesión iniciada). | RF-02, RNF-01, RNF-03 |
+| Detalle de Anime (anime.php) | Visitante y Usuario registrado | Portada, sinopsis, episodios totales y puntuación media; si el usuario está autenticado, selector para añadirlo a una lista y registrar progreso. | RF-02, RF-03, RF-04 |
+| Acceso y Registro (auth.php) | Visitante | Formularios alternables de inicio de sesión y registro de nueva cuenta con validación de campos y contraseñas. | RF-01, RNF-02 |
+| Mis Listas y Seguimiento (perfil.php)| Usuario registrado | Pestañas por lista (viendo, pendientes, completados, favoritos y listas propias), creación/borrado de listas y controles rápidos (+1 episodio, fecha y nota 1-10) guardados por fetch. | RF-01, RF-03, RF-04, RNF-01 |
+
+```mermaid
+flowchart LR
+    P1["Inicio / Catálogo"] -->|"Clic en tarjeta de anime"| P2["Detalle de Anime"]
+    P1 -->|"Clic en Iniciar sesión / Registro"| P3["Acceso y Registro"]
+    P1 -->|"Clic en Mis Listas (autenticado)"| P4["Mis Listas y Seguimiento"]
+    P3 -->|"Login o registro correcto"| P4
+    P2 -->|"Añadir a lista (autenticado)"| P4
+    P4 -->|"Cerrar sesión"| P1
+```
+
+**Cómo leerlo:** Desde la pantalla principal de catálogo cualquier visitante puede explorar fichas de anime o ir a la pantalla de acceso para registrarse o iniciar sesión. Una vez autenticado, el usuario accede a su panel de listas y seguimiento, desde donde puede gestionar sus colecciones, actualizar su progreso o volver al catálogo para añadir nuevos títulos.
 
 ## 9. Calidad a controlar (CE 2i)
 
-*Semana del 3-dic. Aspectos de calidad (accesibilidad, rendimiento, seguridad...) con su umbral.*
+| Aspecto | Umbral | Cómo lo voy a medir |
+|---|---|---|
+| Accesibilidad | Puntuación igual o superior a 90 / 100. | Auditoría con Google Lighthouse (pestaña Accessibility) sobre las vistas de catálogo y perfil. |
+| Rendimiento | Tiempo de carga inicial y búsquedas inferior a 2 segundos. | Medición del tiempo de carga y peticiones fetch en Chrome DevTools. |
+| Seguridad | 0 consultas SQL concatenadas y 100 % de contraseñas cifradas con hash seguro. | Revisión manual del código PHP verificando el uso exclusivo de sentencias preparadas, además de certificado HTTPS activo. |
+| Usabilidad | Pantalla adaptada a resoluciones desde 360 px (móvil) hasta 1920 px (escritorio). | Inspección visual con el modo dispositivo de Chrome DevTools y prueba de navegación básica con 2 compañeros. |
